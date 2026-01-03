@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>GLOBAL SECURITY BREACH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;background:black;color:red;font-family:monospace;overflow:hidden}
+#screen{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;animation:shake .15s infinite}
+#box{border:6px solid red;padding:24px;text-align:center;box-shadow:0 0 120px red;max-width:92vw}
+.blink{animation:blink .6s infinite}
+@keyframes blink{50%{opacity:.2}}
+@keyframes shake{0%{transform:translate(0)}25%{transform:translate(10px,0)}50%{transform:translate(-10px,0)}75%{transform:translate(0,10px)}}
+.bar{height:10px;background:#300;margin:8px 0;border:1px solid red}
+.fill{height:100%;width:0;background:lime}
+.green{color:lime}.white{color:#ddd}.orange{color:orange}
+</style>
+</head>
+
+<body>
+<div id="screen">
+  <div id="box">
+    🚨 GLOBAL SECURITY BREACH 🚨<br><br>
+    <span class="blink">GOD MODE ACTIVE</span><br><br>
+
+    👁️ Eye Tracking: <span class="green">DETECTED</span><br>
+    🧠 AI Threat Analysis:<br>
+    <div class="bar"><div id="ai" class="fill"></div></div>
+
+    📸 Visual Capture: <span class="green">COMPLETE</span><br>
+    🎤 Audio Stream: <span class="green">ACTIVE</span><br>
+    📶 Network: <span class="orange">HIJACKED</span><br>
+    🔋 Battery Drain: <span class="orange">CRITICAL</span><br>
+    🔥 Temperature: <span class="orange">OVERHEATING</span><br><br>
+
+    🌍 IP: <span class="white">10.73.118.42</span><br>
+    📍 Location: <span class="white">INDIA</span><br>
+    🚓 Cyber Unit: <span class="white">EN ROUTE</span><br><br>
+
+    ⛔ DO NOT CLOSE ⛔<br>
+    ⏳ Lockdown ends in <span id="t">30</span>s
+  </div>
+</div>
+
+<audio id="siren" loop>
+  <source src="https://actions.google.com/sounds/v1/alarms/air_raid_siren.ogg">
+</audio>
+<audio id="beep" loop>
+  <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg">
+</audio>
+
+<script>
+let t=30; const T=document.getElementById('t');
+const siren=document.getElementById('siren');
+const beep=document.getElementById('beep');
+const ai=document.getElementById('ai');
+
+// Fullscreen illusion
+document.documentElement.requestFullscreen?.();
+
+// Vibration (Android)
+navigator.vibrate?.([900,200,900,200,900]);
+
+// Audio
+siren.play().catch(()=>{}); beep.play().catch(()=>{});
+
+// Voice warning
+try{
+  const u=new SpeechSynthesisUtterance(
+    "Security breach detected. Do not close your device."
+  );
+  u.rate=.9; u.pitch=.6; speechSynthesis.speak(u);
+}catch(e){}
+
+// Fake AI bar
+let p=0; const pb=setInterval(()=>{p+=3; ai.style.width=p+'%'; if(p>=100)clearInterval(pb)},300);
+
+// Countdown
+const i=setInterval(()=>{
+  t--; T.textContent=t;
+  if(t<=0){
+    clearInterval(i);
+    siren.pause(); beep.pause();
+    document.exitFullscreen?.();
+    document.body.innerHTML=
+      "<h1 style='color:lime;text-align:center;margin-top:40vh'>😂 PRANK SUCCESS 😂<br><br>Relax. Nothing happened.</h1>";
+  }
+},1000);
+</script>
+</body>
+</html>
